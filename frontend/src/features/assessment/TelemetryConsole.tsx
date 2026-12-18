@@ -92,7 +92,7 @@ export function TelemetryConsole({
 
   const handleSave = () => {
     if (!formValues) return;
-    const label = `${formValues.age}${formValues.sex === 'male' ? 'M' : 'F'} · BP ${formValues.trestbps} · Chol ${formValues.chol}`;
+    const label = `${formValues.age}${formValues.sex === 'male' ? 'M' : 'F'}, BP ${formValues.trestbps}, Chol ${formValues.chol}`;
     onSaveScenario(label);
     setSavedToast(true);
     window.setTimeout(() => setSavedToast(false), 1800);
@@ -144,7 +144,7 @@ export function TelemetryConsole({
                 <span className={tier.text}>{tier.label}</span>
                 {deltaVsBase !== null && (
                   <>
-                    <span className="text-neutral-300">·</span>
+                    <span className="text-neutral-300">|</span>
                     <span className="font-mono-num text-neutral-500">
                       {deltaVsBase > 0 ? `+${deltaVsBase.toFixed(1)}` : deltaVsBase.toFixed(1)} pts
                       vs. {baseRatePct.toFixed(0)}% avg
@@ -206,7 +206,7 @@ export function TelemetryConsole({
                 </div>
               </div>
 
-              {/* Quiet Inline Actions — Only shown when a prediction exists */}
+              {/* Inline Actions (shown when a prediction exists) */}
               <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-neutral-500">
                 <button
                   type="button"
@@ -268,13 +268,13 @@ export function TelemetryConsole({
               </div>
             </div>
           ) : (
-            /* Serene Standby State — Zero Clutter, Zero Disabled Buttons */
+            /* Standby State */
             <div className="py-12">
               <div
                 aria-live="polite"
                 className="font-mono-num text-5xl font-medium tracking-tight text-neutral-300"
               >
-                —.—%
+                --.-%
               </div>
 
               <div className="mt-6 max-w-xs">
@@ -316,10 +316,10 @@ export function TelemetryConsole({
         )}
       </div>
 
-      {/* Whisper-Quiet Single-Line Footer */}
+      {/* Single-Line Footer */}
       <footer className="mt-6 border-t border-neutral-200/80 pt-3 text-[11px] text-neutral-400">
-        {modelInfo?.selected_model ?? health?.model_name ?? 'Logistic Regression'} · UCI Cleveland
-        (n={modelInfo?.dataset.total_samples ?? 303}) · Educational use only
+        {modelInfo?.selected_model ?? health?.model_name ?? 'Logistic Regression'} | UCI Cleveland
+        (n={modelInfo?.dataset.total_samples ?? 303}) | Educational use only
       </footer>
     </aside>
   );

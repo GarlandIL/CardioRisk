@@ -39,7 +39,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
         message =
           typeof detailValue === 'string'
             ? detailValue
-            : 'Validation error — please check clinical input ranges.';
+            : 'Validation error: please check clinical input ranges.';
       }
     } catch {
       // Non-JSON error body

@@ -5,7 +5,7 @@
   "selection_criterion": "5-fold Stratified Cross-Validation ROC-AUC",
   "calibration_method": "Platt scaling (CalibratedClassifierCV, 5-fold)",
   "dataset": {
-    "source": "UCI Machine Learning Repository \u2014 Cleveland Heart Disease Dataset",
+    "source": "UCI Machine Learning Repository: Cleveland Heart Disease Dataset",
     "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data",
     "total_samples": 303,
     "positive_cases": 139,

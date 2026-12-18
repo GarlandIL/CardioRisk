@@ -1,4 +1,4 @@
-# CardioRisk — Clinical Risk Simulator & SHAP Explainability
+# CardioRisk: Clinical Risk Simulator and SHAP Explainability
 
 A full-stack clinical decision-support demonstration featuring an interactive **React + TypeScript** What-If risk simulator, **per-patient SHAP feature attribution**, and a **FastAPI** inference service backed by a leak-free **scikit-learn** pipeline trained on the official **UCI Cleveland Heart Disease dataset**.
 
@@ -26,31 +26,31 @@ A full-stack clinical decision-support demonstration featuring an interactive **
 
 ```text
 aid/
-├── ml/                       # Offline UCI data loader & leak-free training pipeline
-│   ├── data.py               # Downloads & decodes UCI Cleveland dataset
-│   └── train.py              # 5-fold CV benchmark, calibration, SHAP, artifact export
-├── backend/                  # FastAPI JSON inference API
-│   ├── app/
-│   │   ├── main.py           # App factory, lifespan model loading, CORS, /api/v1 routes
-│   │   ├── schemas.py        # Strict Pydantic v2 clinical schemas
-│   │   ├── service.py        # Calibrated inference + per-patient SHAP service
-│   │   └── config.py         # Environment-driven settings
-│   ├── artifacts/            # Generated model_bundle.joblib + metrics.json
-│   ├── tests/                # pytest API & pipeline unit tests
-│   └── Dockerfile
-├── frontend/                 # React 18 + TypeScript + Vite + Tailwind CSS
-│   ├── src/
-│   │   ├── features/
-│   │   │   ├── assessment/   # ClinicalForm, RiskGauge, ShapChart, ComparisonCard
-│   │   │   ├── insights/     # Live ROC curve, confusion matrix, model benchmarks
-│   │   │   └── history/      # Local scenario bookmarks & baseline pinning
-│   │   ├── hooks/            # usePrediction (AbortController), useModelInfo, useScenarioHistory
-│   │   ├── schemas/          # Zod clinical validation, presets, URL serialization
-│   │   └── lib/              # Typed fetch API client
-│   ├── Dockerfile
-│   └── nginx.conf
-├── docker-compose.yml        # One-command full-stack container setup
-└── .github/workflows/ci.yml  # Ruff + pytest + ESLint + tsc + Vitest CI
+  ml/                       # Offline UCI data loader & leak-free training pipeline
+    data.py                 # Downloads & decodes UCI Cleveland dataset
+    train.py                # 5-fold CV benchmark, calibration, SHAP, artifact export
+  backend/                  # FastAPI JSON inference API
+    app/
+      main.py               # App factory, lifespan model loading, CORS, /api/v1 routes
+      schemas.py            # Strict Pydantic v2 clinical schemas
+      service.py            # Calibrated inference + per-patient SHAP service
+      config.py             # Environment-driven settings
+    artifacts/              # Generated model_bundle.joblib + metrics.json
+    tests/                  # pytest API & pipeline unit tests
+    Dockerfile
+  frontend/                 # React 18 + TypeScript + Vite + Tailwind CSS
+    src/
+      features/
+        assessment/         # ClinicalForm, TelemetryConsole, ShapChart, ComparisonCard
+        insights/           # Live ROC curve, calibration curve, confusion matrix, benchmarks
+        history/            # Local scenario bookmarks & baseline pinning
+      hooks/                # usePrediction (AbortController), useModelInfo, useScenarioHistory
+      schemas/              # Zod clinical validation, presets, URL serialization
+      lib/                  # Typed fetch API client
+    Dockerfile
+    nginx.conf
+  docker-compose.yml        # One-command full-stack container setup
+  .github/workflows/ci.yml  # Ruff + pytest + ESLint + tsc + Vitest CI
 ```
 
 ---

@@ -66,7 +66,7 @@ export function ModelInsightsView({
     {
       label: 'Test ROC-AUC',
       value: m.roc_auc.toFixed(3),
-      detail: `CV ${m.cv_roc_auc_mean.toFixed(3)} ± ${m.cv_roc_auc_std.toFixed(3)}`,
+      detail: `CV ${m.cv_roc_auc_mean.toFixed(3)} +/- ${m.cv_roc_auc_std.toFixed(3)}`,
     },
     {
       label: 'Sensitivity',
@@ -100,16 +100,16 @@ export function ModelInsightsView({
 
         <div className="font-mono-num text-xs text-neutral-500 sm:text-right">
           <p className="text-neutral-800">
-            UCI Cleveland · {modelInfo.dataset.total_samples} records
+            UCI Cleveland ({modelInfo.dataset.total_samples} records)
           </p>
           <p className="mt-0.5">
-            Train {modelInfo.dataset.train_samples} / Test {modelInfo.dataset.test_samples} · Base{' '}
+            Train {modelInfo.dataset.train_samples} / Test {modelInfo.dataset.test_samples}, Base{' '}
             {(modelInfo.dataset.positive_rate * 100).toFixed(1)}%
           </p>
         </div>
       </section>
 
-      {/* KPI Strip — Hairline, No Boxes */}
+      {/* KPI Strip */}
       <section className="grid gap-8 border-b border-neutral-200 pb-10 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((kpi) => (
           <div key={kpi.label}>
@@ -325,7 +325,7 @@ export function ModelInsightsView({
                       )}
                     </td>
                     <td className="px-3 py-3 font-mono-num">
-                      {row.cv_roc_auc_mean.toFixed(3)} ± {row.cv_roc_auc_std.toFixed(3)}
+                      {row.cv_roc_auc_mean.toFixed(3)} +/- {row.cv_roc_auc_std.toFixed(3)}
                     </td>
                     <td className="px-3 py-3 font-mono-num">{row.test_roc_auc.toFixed(3)}</td>
                     <td className="px-3 py-3 font-mono-num">

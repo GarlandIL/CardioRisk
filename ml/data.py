@@ -161,7 +161,7 @@ def load_cleveland_dataframe(data_path: Path = DEFAULT_DATA_PATH) -> tuple[pd.Da
         df[col] = df[col].astype(np.float64)
 
     metadata = {
-        "source": "UCI Machine Learning Repository — Cleveland Heart Disease Dataset",
+        "source": "UCI Machine Learning Repository: Cleveland Heart Disease Dataset",
         "source_url": UCI_CLEVELAND_URL,
         "total_samples": int(len(df)),
         "positive_cases": int(y.sum()),

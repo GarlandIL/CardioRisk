@@ -24,7 +24,7 @@ const PARAMETER_ORDER: Array<keyof PatientInput> = [
 
 const TIER_LABELS = {
   low: 'Low estimated risk (< 35%)',
-  moderate: 'Moderate estimated risk (35%–65%)',
+  moderate: 'Moderate estimated risk (35%-65%)',
   high: 'Elevated estimated risk (> 65%)',
 } as const;
 
@@ -45,7 +45,7 @@ export function PrintReport({ input, prediction }: PrintReportProps) {
       <header className="flex items-end justify-between border-b-2 border-slate-900 pb-4">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-            CardioRisk · Clinical Risk Summary
+            CardioRisk | Clinical Risk Summary
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">
             Cardiovascular Risk Assessment
@@ -93,7 +93,7 @@ export function PrintReport({ input, prediction }: PrintReportProps) {
               </span>
             </div>
             <p className="mt-2 font-mono-num text-[11px] text-stone-500">
-              Cohort baseline: {baseRatePct}% · Classification threshold:{' '}
+              Cohort baseline: {baseRatePct}% | Classification threshold:{' '}
               {(prediction.threshold * 100).toFixed(0)}%
             </p>
           </div>

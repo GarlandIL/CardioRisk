@@ -44,16 +44,16 @@ export const patientSchema = z.object({
     int: true,
     min: 70,
     max: 250,
-    minMsg: 'Range: 70–250 mm Hg',
-    maxMsg: 'Range: 70–250 mm Hg',
+    minMsg: 'Range: 70-250 mm Hg',
+    maxMsg: 'Range: 70-250 mm Hg',
     intMsg: 'Must be a whole number',
   }),
   chol: requiredNumber({
     int: true,
     min: 100,
     max: 600,
-    minMsg: 'Range: 100–600 mg/dL',
-    maxMsg: 'Range: 100–600 mg/dL',
+    minMsg: 'Range: 100-600 mg/dL',
+    maxMsg: 'Range: 100-600 mg/dL',
     intMsg: 'Must be a whole number',
   }),
   fbs: z.boolean({
@@ -67,8 +67,8 @@ export const patientSchema = z.object({
     int: true,
     min: 60,
     max: 230,
-    minMsg: 'Range: 60–230 bpm',
-    maxMsg: 'Range: 60–230 bpm',
+    minMsg: 'Range: 60-230 bpm',
+    maxMsg: 'Range: 60-230 bpm',
     intMsg: 'Must be a whole number',
   }),
   exang: z.boolean({
@@ -78,8 +78,8 @@ export const patientSchema = z.object({
   oldpeak: requiredNumber({
     min: 0,
     max: 10,
-    minMsg: 'Range: 0.0–10.0 mm',
-    maxMsg: 'Range: 0.0–10.0 mm',
+    minMsg: 'Range: 0.0-10.0 mm',
+    maxMsg: 'Range: 0.0-10.0 mm',
   }),
   slope: z.enum(['upsloping', 'flat', 'downsloping'], {
     errorMap: () => ({ message: 'Select ST slope' }),
@@ -88,8 +88,8 @@ export const patientSchema = z.object({
     int: true,
     min: 0,
     max: 3,
-    minMsg: 'Select 0–3 vessels',
-    maxMsg: 'Select 0–3 vessels',
+    minMsg: 'Select 0-3 vessels',
+    maxMsg: 'Select 0-3 vessels',
   }),
   thal: z.enum(['normal', 'fixed_defect', 'reversible_defect'], {
     errorMap: () => ({ message: 'Select thalassemia result' }),
@@ -157,7 +157,7 @@ export const PATIENT_PRESETS: PatientPreset[] = [
   {
     id: 'low',
     name: 'Low-Risk Profile',
-    subtitle: '38F · Normal ECG · High exercise capacity',
+    subtitle: '38F, Normal ECG, High exercise capacity',
     values: {
       age: 38,
       sex: 'female',
@@ -177,7 +177,7 @@ export const PATIENT_PRESETS: PatientPreset[] = [
   {
     id: 'borderline',
     name: 'Borderline Profile',
-    subtitle: '54M · Elevated BP & lipids · Mild ST depression',
+    subtitle: '54M, Elevated BP & lipids, Mild ST depression',
     values: {
       age: 54,
       sex: 'male',
@@ -197,7 +197,7 @@ export const PATIENT_PRESETS: PatientPreset[] = [
   {
     id: 'high',
     name: 'High-Risk Profile',
-    subtitle: '63M · Asymptomatic ischemia · Reversible defect',
+    subtitle: '63M, Asymptomatic ischemia, Reversible defect',
     values: {
       age: 63,
       sex: 'male',
@@ -217,18 +217,18 @@ export const PATIENT_PRESETS: PatientPreset[] = [
 ];
 
 export const FIELD_HELP: Record<keyof PatientInput, string> = {
-  age: 'Patient age in years (18–110).',
+  age: 'Patient age in years (18-110).',
   sex: 'Biological sex recorded in the UCI Cleveland clinical protocol.',
   cp: 'Chest pain presentation. In the Cleveland cohort, asymptomatic (silent ischemia) correlates strongly with angiographic narrowing.',
-  trestbps: 'Resting systolic blood pressure on hospital admission (70–250 mm Hg).',
-  chol: 'Total serum cholesterol concentration (100–600 mg/dL).',
+  trestbps: 'Resting systolic blood pressure on hospital admission (70-250 mm Hg).',
+  chol: 'Total serum cholesterol concentration (100-600 mg/dL).',
   fbs: 'Whether fasting blood glucose exceeds 120 mg/dL.',
   restecg: 'Resting 12-lead electrocardiogram interpretation.',
-  thalach: 'Peak heart rate reached during treadmill stress testing (60–230 bpm).',
+  thalach: 'Peak heart rate reached during treadmill stress testing (60-230 bpm).',
   exang: 'Whether chest pain (angina) was provoked by exercise testing.',
-  oldpeak: 'ST-segment depression induced by exercise relative to rest (0.0–10.0 mm).',
+  oldpeak: 'ST-segment depression induced by exercise relative to rest (0.0-10.0 mm).',
   slope: 'Slope of the peak exercise ST segment.',
-  ca: 'Number of major coronary vessels (0–3) colored by fluoroscopy.',
+  ca: 'Number of major coronary vessels (0-3) colored by fluoroscopy.',
   thal: 'Thallium-201 myocardial perfusion scan result.',
 };
 
@@ -280,7 +280,7 @@ export function formatClinicalValue(key: keyof PatientInput, value: PatientInput
     case 'ca':
       return `${value} vessel${Number(value) === 1 ? '' : 's'}`;
     case 'fbs':
-      return value ? 'Yes (> 120 mg/dL)' : 'No (≤ 120 mg/dL)';
+      return value ? 'Yes (> 120 mg/dL)' : 'No (<= 120 mg/dL)';
     case 'exang':
       return value ? 'Yes' : 'No';
     default:

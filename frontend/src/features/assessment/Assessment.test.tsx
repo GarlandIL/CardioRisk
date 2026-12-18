@@ -135,7 +135,7 @@ describe('CardioRisk Workbench', () => {
 
     render(<App />);
 
-    expect(screen.getByText('—.—%')).toBeInTheDocument();
+    expect(screen.getByText('--.-%')).toBeInTheDocument();
     expect(screen.getByText(/0 \/ 13 entered/i)).toBeInTheDocument();
     expect(screen.getByLabelText('Age')).toHaveValue(null);
 

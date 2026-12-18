@@ -103,7 +103,7 @@ function NumberSliderField({
             min={min}
             max={max}
             step={step}
-            placeholder={step < 1 ? `${min.toFixed(1)}–${max.toFixed(1)}` : `${min}–${max}`}
+            placeholder={step < 1 ? `${min.toFixed(1)}-${max.toFixed(1)}` : `${min}-${max}`}
             value={value}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
@@ -699,7 +699,7 @@ export function ClinicalForm({
 
           {(totalDone > 0 || hasPrediction) && (
             <>
-              <span className="mx-1 text-neutral-200">·</span>
+              <span className="mx-1.5 h-3 w-px bg-neutral-200" aria-hidden="true" />
               <button
                 type="button"
                 onClick={handleClear}

@@ -78,8 +78,8 @@ export function HistoryView({
                     <span className="text-sm font-medium text-neutral-900">{scenario.label}</span>
                   </div>
                   <p className="mt-0.5 text-xs text-neutral-500">
-                    {formatClinicalValue('cp', scenario.input.cp)} · Max HR {scenario.input.thalach}{' '}
-                    bpm · {new Date(scenario.createdAt).toLocaleString()}
+                    {formatClinicalValue('cp', scenario.input.cp)}, Max HR {scenario.input.thalach}{' '}
+                    bpm | {new Date(scenario.createdAt).toLocaleString()}
                   </p>
                 </div>
 

@@ -35,8 +35,9 @@ export function ComparisonCard({
           <span className="font-medium uppercase tracking-wider text-neutral-500">
             Baseline Comparison
           </span>
-          <span className="font-mono-num text-neutral-400">
-            {baseline.result.risk_percentage.toFixed(1)}% →{' '}
+          <span className="inline-flex items-center gap-1 font-mono-num text-neutral-400">
+            <span>{baseline.result.risk_percentage.toFixed(1)}%</span>
+            <ArrowRight className="h-3 w-3 text-neutral-300" aria-hidden="true" />
             <strong className="font-semibold text-neutral-900">
               {currentPrediction.risk_percentage.toFixed(1)}%
             </strong>
